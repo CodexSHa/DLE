@@ -38,8 +38,8 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
-# Copy application files and compiled fronted assets
-COPY ' '
+# Copy application files and compiled frontend assets
+COPY . .
 COPY --from=frontend /app/public/build ./public/build
 
 # Install production PHP dependencies

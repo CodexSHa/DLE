@@ -1,0 +1,121 @@
+/* Contain the design. Centering the card on the page, choosing fonts*/
+/* and colors, rounding input borders and adding interactive hover/focus states*/
+
+/* 1. Global Reset: Removes default browser margins & padding */
+* {
+    margin: 0;
+    padding: 0;
+    /* Ensures padding and borders are included in an element's total width and height calculations, preventing design layout breaks.*/
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2. Page Background & Aligment */ 
+body {
+    background-color: #f0f2f5; /* Light grey background*/
+    /* Used on body with justify-content: center and align-items: center to center the registration form dead center on the browser screen*/
+    display: flex; /* Enables Flexbox layout */
+    justify-content: center; /* Centers container horizontally*/
+    align-items: center; /* Centers container vertically*/
+    min-height: 100vh; /* Takes full viewport height*/
+}
+/* 3. Main Form Container Card*/
+.form-container {
+    background-color: #ffffff; /* Pure white card background*/
+    padding: 30px 40px; /* Internal spacing: 30px top/bottom, 40px left/right */
+    border-radius: 12px; /* Smooth rounded corners*/
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth*/
+    width: 100%;
+    max-width: 400px; /* Limits maximum width on wide screens*/
+} 
+
+/* 4. Typography (Headings and Subtitle)*/ 
+.form-container h2 {
+    color: #1a1a1a;
+    font-size: 24px;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+/* */ 
+.subtitle { 
+color: #666666;
+font-size: 14px;
+margin-bottom: 24px;
+text-align: center;
+}
+
+/* */
+.input-group label {
+margin-bottom: 18px;
+display: flex;
+flex-direction: column; /*Stack label on top of input*/
+}
+
+/* 5. Input Field Spacing */
+.input-group {
+font-size: 14px;
+font-weight: 600;
+color:#333333;
+margin-bottom: 6px;
+}
+
+/* 6. Labels */ 
+.input-group label {
+margin-bottom: 18px;
+display: flex;
+flex-direction: column; /* Stack label on top of input*/
+}
+
+/* 7. Input Text Fields*/
+.input-group input {
+    padding: 12px 14px;
+    font-size: 14px;
+    border: 1.5px solid #cccccc; /* Light border*/
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s ease-in-out; /* Smooth trasition on highlight*/
+} 
+
+/* 8. Input Focus State (When active/clicked) */
+.input-group input:focus { /* focus applies styles when an input field is active and being type into*/
+    border-color: #2563eb; /* Changes border to blue when typing*/
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+} 
+
+/* 9. Register Button*/
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #2563eb; /* Primary blue color*/
+    color: #ffffff; /*Inner text*/
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 10px;
+} 
+
+/* 10. Button Hover Effect*/
+.submit-btn:hover { /* applies styles when the user moves thier mouse cursor over the submit button*/
+    background-color: #1d4ed8; /* Darker blue on mouse hover*/
+} 
+
+/* 11. Message Feedback Text (For Validation/Errors in Step 3) */
+.message {
+    margin-top: 16px;
+    font-size: 14px;
+    text-align: center;
+    font-weight: 500;
+} 
+
+/* */ 
+.message.success {
+    color: #16a34a; /* Green for success*/
+}
+
+.message.error {
+    color: #dc2626; /* Red for error messages*/
+}

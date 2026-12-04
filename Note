@@ -1,0 +1,16 @@
+Using: 
+HTML for structure (boxes, input fields, button).
+CSS styling (colors, alignment, spacing)
+JavaScript for behavior (Checking if passwords match, displaying alerts)
+
+Migration
+-Runs once
+-Build Structure, columns like email.
+-It does not store or process user data. It only creates the "empty boxes in MySQL.
+
+Model
+-Basically it a away for the website to fetch data authenticate it and send to migrate for database keeping?
+-The models handles fetching amd storing data, but data is sent to the Database itself, not to the migration.
+-Help create new rows. 
+-Runs every time a user interacts with website. 
+-Smart middle man. Checker. 

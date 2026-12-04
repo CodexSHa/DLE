@@ -42,8 +42,8 @@ WORKDIR /var/www/html
 COPY . .
 COPY --from=frontend /app/public/build ./public/build
 
-# Install production PHP dependencies
-RUN composer install --no-dev --optimize-autoloader --no-interaction
+# Install production PHP dependencies (defer artisan scripts until runtime env vars exist)
+RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
 
 # Normalize line endings (Windows CRLF -> LF) and make entrypoint executable
 RUN sed -i 's/\r$//' /var/www/html/docker/entrypoint.sh \

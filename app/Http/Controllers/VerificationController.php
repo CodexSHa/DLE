@@ -48,7 +48,12 @@ class VerificationController extends Controller
             }
 
             // Step 2: Generate hosted KYCAID Form URL for 3D liveness & IC capture
-            $formId = config('services.kycaid.form_id') ?: 'f527e7af026d374c1f18e6e749a35f0a7107';
+            $formId = config('services.kycaid.form_id');
+            if (!$formId) {
+                $msg = 'KYCAID_FORM_ID is not configured in environment settings.';
+                return back()->with('error', $msg)->with('status', $msg);
+            }
+
             $formResponse = $kycaid->createFormUrl($applicantId, $formId);
             $formUrl = $formResponse['form_url'] ?? $formResponse['url'] ?? null;
 
@@ -122,13 +127,12 @@ class VerificationController extends Controller
         $verification = $kycaid->createVerification([
             'applicant_id' => $applicantId,
             'types'        => ['DOCUMENT'],
-            'form_id'      => 'f527e7af026d374c1f18e6e749a35f0a7107',
-            'callback_url' => 'https://lq8l5f3x-8000.asse.devtunnels.ms/api/webhooks/kycaid',
+            'form_id'      => config('services.kycaid.form_id'),
+            'callback_url' => config('services.kycaid.callback_url') ?: url('/api/webhooks/kycaid'),
         ]);
 
         $verificationId = $verification['verification_id'] ?? null;
 
-        // Save to Database
         $user->forceFill([
             'kycaid_applicant_id'    => $applicantId,
             'kycaid_verification_id' => $verificationId,

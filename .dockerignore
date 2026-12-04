@@ -1,0 +1,16 @@
+.git
+.github
+.env
+.end.*
+vendor
+node_modules
+public/storage
+public/hot
+public/storage
+storage/*.key
+storage/logs/*.log
+storage/app/public/kyc-documents/*
+!storage/app/public/kyc-documents/.gitkeep
+storage/app/public/book-covers/*
+!storage/app/public/book-covers/.gitkeep
+tests

@@ -5,6 +5,12 @@
 .env.production
 .phpactor.json
 .phpunit.result.cache
+/.env
+/.env.*
+!/.env.example
+/public/storage
+/storage/app/public/kyc-documents/*
+!/storage/app/public/kyc-documents/.gitignore
 /.codex
 /.cursor/
 /.idea
@@ -26,5 +32,10 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-/storage/app/public/kyc-documents/*
 !/storage/app/public/kyc-documents/.gitkeep
+
+
+# Conceal uploaded KYC PII & user media
+/storage/app/public/book-covers/*
+!/storage/app/public/book-covers/.gitkeep
+/database/*.sqlite

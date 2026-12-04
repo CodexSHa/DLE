@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Register custom middleware aliases
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'kyc.verified' => EnsureKycVerified::class,
             'admin'        => EnsureUserIsAdmin::class,

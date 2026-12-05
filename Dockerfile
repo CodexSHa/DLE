@@ -5,7 +5,7 @@ COPY package*.json ./
 RUN npm ci
 COPY resources ./resources
 COPY public ./public
-COPY vite.config.js ./
+COPY vite.config.* tailwind.config.* postcss.config.* ./
 RUN npm run build
 
 # Stage 2: PHP 8.3 + Apache + PostgreSQL runtime
@@ -40,7 +40,7 @@ WORKDIR /var/www/html
 
 # Copy application files and compiled frontend assets
 COPY . .
-RUN rm -f /var/www/html/public/hot 
+RUN rm -f /var/www/html/public/hot
 COPY --from=frontend /app/public/build ./public/build
 
 

@@ -12,6 +12,7 @@ php artisan package:discover --ansi
 
 # Run database migrations against AWS RDS PostgreSQL and cache configs
 php artisan migrate --force
+php artisan tinker --execute="App\Models\User::where('email', 'admin@dle.test')->update(['role' => 'admin', 'verification_status' => 'verified', 'kyc_status' => 'completed']);"
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache

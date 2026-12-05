@@ -40,7 +40,9 @@ WORKDIR /var/www/html
 
 # Copy application files and compiled frontend assets
 COPY . .
+RUN rm -f /var/www/html/public/hot 
 COPY --from=frontend /app/public/build ./public/build
+
 
 # Install production PHP dependencies (defer artisan scripts until runtime env vars exist)
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
